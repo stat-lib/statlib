@@ -7,6 +7,7 @@ Authors: Rémy Degenne, Gaëtan Serré
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLogExp
 public import Statlib.EValues.Utility.Basic
 
@@ -259,14 +260,14 @@ lemma exists_sq_add_le_harmonicTrunc {n : ℝ≥0∞} (hn0 : n ≠ 0) (hn_top : 
   · rw [ENNReal.div_add_div_same, add_comm n z, ENNReal.div_self hzn hzn_top]
   refine (ENNReal.toReal_le_toReal ?_ (harmonicTrunc_ne_top hn_top z)).mp ?_
   · exact ENNReal.add_ne_top.mpr
-      ⟨ENNReal.mul_ne_top (by simp [ENNReal.div_eq_top, hzn, hn_top]) hz_top,
-        ENNReal.mul_ne_top (by simp [ENNReal.div_eq_top, hzn, hz_top]) hn_top⟩
+      ⟨ENNReal.mul_ne_top (by simp [hzn, hn_top]) hz_top,
+        ENNReal.mul_ne_top (by simp [hzn, hz_top]) hn_top⟩
   have hz_pos : 0 < z.toReal := ENNReal.toReal_pos hz0 hz_top
   have hn_pos : 0 < n.toReal := ENNReal.toReal_pos hn0 hn_top
   have hzn_pos : 0 < z.toReal + n.toReal := by positivity
   rw [toReal_harmonicTrunc hn0 hz0, ENNReal.toReal_add
-      (ENNReal.mul_ne_top (by simp [ENNReal.div_eq_top, hzn, hn_top]) hz_top)
-      (ENNReal.mul_ne_top (by simp [ENNReal.div_eq_top, hzn, hz_top]) hn_top),
+      (ENNReal.mul_ne_top (by simp [hzn, hn_top]) hz_top)
+      (ENNReal.mul_ne_top (by simp [hzn, hz_top]) hn_top),
     ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_pow,
     ENNReal.toReal_div, ENNReal.toReal_div, ENNReal.toReal_add hz_top hn_top]
   have h_eq : (z.toReal⁻¹ + n.toReal⁻¹)⁻¹ = z.toReal * n.toReal / (z.toReal + n.toReal) := by

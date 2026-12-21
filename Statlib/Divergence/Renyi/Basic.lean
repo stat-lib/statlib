@@ -401,7 +401,7 @@ lemma renyiDiv_zero_measure_right (ha_nonneg : 0 ≤ a)
         simp [ha.le]
     simp only [this, ne_eq, EReal.zero_ne_top, not_false_eq_true, EReal.toENNReal_of_ne_top,
       EReal.toReal_zero, ENNReal.ofReal_zero, ENNReal.log_zero]
-    simp only [EReal.coe_neg', inv_neg'', sub_neg.mpr ha, EReal.mul_bot_of_neg]
+    simp only [EReal.coe_neg', inv_neg_iff, sub_neg.mpr ha, EReal.mul_bot_of_neg]
     rw [sub_eq_add_neg, EReal.top_add_of_ne_bot]
     simp only [ne_eq, EReal.neg_eq_bot_iff]
     norm_cast

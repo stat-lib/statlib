@@ -96,7 +96,7 @@ lemma continuous_ofRealFun (hf : ConvexOn ℝ (Ioi 0) f) (hf_one : f 1 = 0) :
   · subst hx0
     rw [continuousAt_iff_continuous_left_right]
     refine ⟨?_, ?_⟩
-    · rw [← ENNReal.bot_eq_zero, Iic_bot]
+    · rw [← bot_eq_zero (α := ℝ≥0∞), Iic_bot]
       exact continuousWithinAt_singleton
     rw [← continuousWithinAt_Ioi_iff_Ici]
     have h_toReal : Tendsto ENNReal.toReal (𝓝[>] (0 : ℝ≥0∞)) (𝓝[>] 0) := by
@@ -188,8 +188,8 @@ lemma convexOn_ofRealFun (hf : ConvexOn ℝ (Ioi 0) f) (hf_one : f 1 = 0) :
       ofRealFun f (a • p.1 + b • p.2) ≤ a • ofRealFun f p.1 + b • ofRealFun f p.2} :=
     fun p hp ↦ h_Ioo p.1 hp.1 p.2 hp.2
   have h_closure : closure (Ioo (0 : ℝ≥0∞) ∞ ×ˢ Ioo (0 : ℝ≥0∞) ∞) = univ := by
-    rw [closure_prod_eq, closure_Ioo ENNReal.zero_ne_top, ← ENNReal.bot_eq_zero, Icc_bot_top,
-      univ_prod_univ]
+    rw [closure_prod_eq, closure_Ioo ENNReal.zero_ne_top, ← bot_eq_zero (α := ℝ≥0∞),
+      Icc_bot_top, univ_prod_univ]
   have h := h_closed.closure_subset_iff.mpr h_subset
   rw [h_closure] at h
   exact h (mem_univ (x, y))
