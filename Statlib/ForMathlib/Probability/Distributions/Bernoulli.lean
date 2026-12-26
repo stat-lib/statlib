@@ -93,18 +93,6 @@ lemma lintegral_bernoulliMeasure' (x y : 𝓧) (p : I) {f : 𝓧 → ℝ≥0∞}
     lintegral_smul_measure, lintegral_smul_measure, lintegral_dirac' _ hf, lintegral_dirac' _ hf,
     coe_toNNReal_eq_ofReal, coe_toNNReal_symm_eq_ofReal, smul_eq_mul, smul_eq_mul]
 
-lemma bernoulliMeasure_apply_singleton_left [MeasurableSingletonClass 𝓧] {x y : 𝓧} (hxy : x ≠ y)
-    (p : I) :
-    Ber(x, y, p) {x} = ENNReal.ofReal p := by
-  rw [bernoulliMeasure_apply_of_mem_of_notMem p (.singleton _) rfl hxy.symm,
-    coe_toNNReal_eq_ofReal]
-
-lemma bernoulliMeasure_apply_singleton_right [MeasurableSingletonClass 𝓧] {x y : 𝓧} (hxy : x ≠ y)
-    (p : I) :
-    Ber(x, y, p) {y} = ENNReal.ofReal (1 - p) := by
-  rw [bernoulliMeasure_apply_of_notMem_of_mem p (.singleton _) hxy rfl,
-    coe_toNNReal_symm_eq_ofReal]
-
 /-- A probability measure on `Bool` is the Bernoulli distribution with parameter its mass at
 `true`. -/
 lemma eq_bernoulliMeasure_real_true (R : Measure Bool) [IsProbabilityMeasure R] :
@@ -116,10 +104,10 @@ lemma eq_bernoulliMeasure_real_true (R : Measure Bool) [IsProbabilityMeasure R] 
         (measure_ne_top _ _)]
   refine Measure.ext_of_singleton fun b ↦ ?_
   cases b
-  · rw [h_false, bernoulliMeasure_apply_singleton_right (by decide),
+  · rw [h_false, bernoulliMeasure_apply_singleton_right _ (by decide), coe_toNNReal_symm_eq_ofReal,
       ENNReal.ofReal_sub _ measureReal_nonneg, ENNReal.ofReal_one, measureReal_def,
       ENNReal.ofReal_toReal (measure_ne_top _ _)]
-  · rw [bernoulliMeasure_apply_singleton_left (by decide)]
+  · rw [bernoulliMeasure_apply_singleton_left _ (by decide), coe_toNNReal_eq_ofReal]
     exact (ENNReal.ofReal_toReal (measure_ne_top _ _)).symm
 
 /-- A Bernoulli distribution whose parameter is a convex combination of `a` and `b` is the
@@ -208,7 +196,8 @@ lemma bernoulliKernel_comp_apply_singleton_left [MeasurableSingletonClass 𝓧] 
     (hxy : x ≠ y) (μ : Measure I) :
     (bernoulliKernel x y ∘ₘ μ) {x} = ∫⁻ p, ENNReal.ofReal p ∂μ := by
   rw [Measure.bind_apply (MeasurableSet.singleton x) (bernoulliKernel x y).aemeasurable]
-  simp_rw [bernoulliKernel_apply, bernoulliMeasure_apply_singleton_left hxy]
+  simp_rw [bernoulliKernel_apply, bernoulliMeasure_apply_singleton_left _ hxy,
+    coe_toNNReal_eq_ofReal]
 
 /-- The mass at `x` of the composition of `bernoulliKernel x y` with a finite measure on the unit
 interval is the integral of the identity. -/
@@ -251,7 +240,9 @@ open ProbabilityTheory
 lemma boolMeasure_ofReal_eq_bernoulliMeasure (p : I) :
     boolMeasure (ENNReal.ofReal p) (ENNReal.ofReal (1 - p)) = Ber(false, true, p) := by
   refine ext_bool ?_ ?_
-  · rw [boolMeasure_apply_false, bernoulliMeasure_apply_singleton_left (by decide)]
-  · rw [boolMeasure_apply_true, bernoulliMeasure_apply_singleton_right (by decide)]
+  · rw [boolMeasure_apply_false, bernoulliMeasure_apply_singleton_left _ (by decide),
+      coe_toNNReal_eq_ofReal]
+  · rw [boolMeasure_apply_true, bernoulliMeasure_apply_singleton_right _ (by decide),
+      coe_toNNReal_symm_eq_ofReal]
 
 end MeasureTheory.Measure

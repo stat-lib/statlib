@@ -214,7 +214,7 @@ lemma tendsto_rightDeriv_hellingerFun_atTop_of_one_lt (ha : 1 < a) :
   have h1 : ¬ a < 0 := by linarith
   have h2 : ¬ a < 1 := by linarith
   simp only [inv_pos, sub_pos, ha, zero_lt_one.trans ha, true_and, h1, false_and, or_false,
-    inv_neg'', sub_neg, h2]
+    inv_neg_iff, sub_neg, h2]
   refine tendsto_atTop_add_const_right atTop (-1) ?_
   exact tendsto_rpow_atTop (by linarith)
 

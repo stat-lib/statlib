@@ -61,7 +61,7 @@ lemma continuous_conjFun : Continuous f.conjFun := by
       refine (f.tendsto_div_nhdsLT_top.comp h_inv).congr' ?_
       filter_upwards [self_mem_nhdsWithin] with y (hy : 0 < y)
       simp [conjFun, hy.ne', div_eq_mul_inv, mul_comm]
-    rwa [continuousWithinAt_Ioi_iff_Ici, ← ENNReal.bot_eq_zero, Ici_bot,
+    rwa [continuousWithinAt_Ioi_iff_Ici, ← bot_eq_zero (α := ℝ≥0∞), Ici_bot,
       continuousWithinAt_univ] at h
   rcases eq_or_ne x ∞ with rfl | hx_top
   · by_cases hf0 : f 0 = 0
