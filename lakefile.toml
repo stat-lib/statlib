@@ -13,7 +13,7 @@ weak.linter.mathlibStandardSet = true
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
-rev = "3b556f815b813d7d43e156c4ffc2c07abb413ce0"
+rev = "efcc615e367127ebc15f3f87b495df04ab761106"
 
 [[require]]
 name = "subverso"
