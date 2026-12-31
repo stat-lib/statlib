@@ -132,7 +132,7 @@ atom at `0 = (statInfoDivFun β γ).xmin`. -/
 theorem curvatureMeasure_statInfoDivFun (hβ : 0 < β) (hγ : 0 < γ) :
     (statInfoDivFun β γ).curvatureMeasure
       = ∞ • Measure.dirac 0 + ENNReal.ofReal β • Measure.dirac (ENNReal.ofReal (γ / β)) := by
-  rw [DivFunction.curvatureMeasure, measure_rightDerivStieltjes_statInfoDivFun hβ hγ,
+  rw [DivFunction.curvatureMeasure_def, measure_rightDerivStieltjes_statInfoDivFun hβ hγ,
     Measure.map_add _ _ ENNReal.measurable_ofReal, Measure.map_smul, Measure.map_smul,
     Measure.map_dirac' ENNReal.measurable_ofReal, Measure.map_dirac' ENNReal.measurable_ofReal,
     ENNReal.ofReal_zero]

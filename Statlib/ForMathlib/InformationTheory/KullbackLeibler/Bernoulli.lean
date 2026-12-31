@@ -79,7 +79,7 @@ lemma klBerReal_one_sub (p q : ℝ) : klBerReal (1 - p) (1 - q) = klBerReal p q 
 /-- The binary divergence written without divisions inside the logarithms. -/
 lemma klBerReal_eq_of_ne (hq : q ≠ 0) (hq1 : q ≠ 1) :
     klBerReal p q = p * (log p - log q) + (1 - p) * (log (1 - p) - log (1 - q)) := by
-  rw [klBerReal, mul_log_div hq, mul_log_div (sub_ne_zero.2 hq1.symm)]
+  rw [klBerReal, mul_log_div' hq, mul_log_div' (sub_ne_zero.2 hq1.symm)]
 
 /-- The binary divergence in terms of the binary entropy: for `q ∉ {0, 1}`,
 `klBerReal p q = -binEntropy p - p log q - (1 - p) log (1 - q)`. -/
