@@ -52,9 +52,12 @@ variable {f g : DivFunction}
 
 /-- The curvature measure induced by a convex function. It is defined as the only measure that has
 the right derivative of the function as a CDF. -/
-noncomputable
-irreducible_def curvatureMeasure (f : DivFunction) : Measure ℝ≥0∞ :=
+@[no_expose] noncomputable def curvatureMeasure (f : DivFunction) : Measure ℝ≥0∞ :=
   f.rightDerivStieltjes.measure.map ENNReal.ofReal
+
+lemma curvatureMeasure_def (f : DivFunction) :
+    f.curvatureMeasure = f.rightDerivStieltjes.measure.map ENNReal.ofReal := by
+  rw [curvatureMeasure]
 
 lemma curvatureMeasure_Ioi (a : ℝ≥0∞) (ha : a ≠ ∞) :
     f.curvatureMeasure (Ioi a) = f.rightDerivStieltjes.measure (Ioi a.toReal) := by

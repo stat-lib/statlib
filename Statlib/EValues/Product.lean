@@ -67,7 +67,7 @@ lemma IsEVar.prod {X : 𝓧 → ℝ≥0∞} {Y : 𝓨 → ℝ≥0∞} (hX : IsEV
   calc ∫⁻ x, X x.1 * Y x.2 ∂μ.prod ν
   _ ≤ ∫⁻ x, ∫⁻ y, X x * Y y ∂ν ∂μ := lintegral_prod_le _
   _ = (∫⁻ x, X x ∂μ) * ∫⁻ y, Y y ∂ν := lintegral_lintegral_mul (by fun_prop) (by fun_prop)
-  _ ≤ 1 := mul_le_one' (hX.lintegral_le_one hμS) (hY.lintegral_le_one hνT)
+  _ ≤ 1 := mul_le_one (hX.lintegral_le_one hμS) (hY.lintegral_le_one hνT)
 
 /-- Products of measures of mass at most one have mass at most one. -/
 private lemma measure_univ_le_one_of_mem_image2_prod (hS : ∀ μ ∈ S, μ Set.univ ≤ 1)
@@ -76,7 +76,7 @@ private lemma measure_univ_le_one_of_mem_image2_prod (hS : ∀ μ ∈ S, μ Set.
   rintro _ ⟨μ, hμS, ν, hνT, rfl⟩
   have : IsFiniteMeasure ν := ⟨(hT ν hνT).trans_lt ENNReal.one_lt_top⟩
   rw [← Set.univ_prod_univ, Measure.prod_prod]
-  exact mul_le_one' (hS μ hμS) (hT ν hνT)
+  exact mul_le_one (hS μ hμS) (hT ν hνT)
 
 /-- The product of two numeraires is a numeraire for the product measure, with respect to the set
 of product measures. -/
